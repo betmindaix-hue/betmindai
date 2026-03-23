@@ -1,26 +1,46 @@
 import os
-import torch
-import torch.nn as nn
-import torch.optim as optim
-
 from typing import List
+
+try:
+    import torch
+    import torch.nn as nn
+    import torch.optim as optim
+    TORCH_AVAILABLE = True
+except ImportError:
+    TORCH_AVAILABLE = False
+
+    # Define dummy classes to allow module to import when torch is missing
+    class nn:
+        class Module:
+            pass
+        class Sequential:
+            pass
+        class Linear:
+            pass
+        class ReLU:
+            pass
 
 
 # 🔥 BASİT GRAPH MODEL (MLP tabanlı placeholder)
-class GraphMatchModel(nn.Module):
-    def __init__(self, input_dim: int):
-        super(GraphMatchModel, self).__init__()
+if TORCH_AVAILABLE:
+    class GraphMatchModel(nn.Module):
+        def __init__(self, input_dim: int):
+            super(GraphMatchModel, self).__init__()
 
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 64),
-            nn.ReLU(),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Linear(32, 3),  # home_win / draw / away_win
-        )
+            self.net = nn.Sequential(
+                nn.Linear(input_dim, 64),
+                nn.ReLU(),
+                nn.Linear(64, 32),
+                nn.ReLU(),
+                nn.Linear(32, 3),  # home_win / draw / away_win
+            )
 
-    def forward(self, x):
-        return self.net(x)
+        def forward(self, x):
+            return self.net(x)
+else:
+    class GraphMatchModel:
+        def __init__(self, input_dim: int):
+            pass
 
 
 # 🔥 MODEL SAVE PATH (KRİTİK)
@@ -74,6 +94,10 @@ class ModelTrainer:
     def train(dataset=None):
         print("🚀 Graph model training başlıyor...")
 
+        if not TORCH_AVAILABLE:
+            print("⚠️ Torch modülü eksik: Graph model training atlandı.")
+            return None
+
         if dataset is None or len(dataset) == 0:
             X, y = generate_dummy_data(2000)
         else:
@@ -110,6 +134,10 @@ class ModelTrainer:
 
     @staticmethod
     def save_model(model, filename: str = "graph_model.pt"):
+        if not TORCH_AVAILABLE or model is None:
+            print("⚠️ Torch modülü eksik veya model yok: Model kaydedilmedi.")
+            return
+
         # We ignore filename for now and use the existing get_save_path
         # to preserve original intent
         save_path = get_save_path()

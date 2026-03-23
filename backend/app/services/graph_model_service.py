@@ -1,7 +1,11 @@
 import os
 from typing import Dict
 
-import torch
+try:
+    import torch
+    TORCH_AVAILABLE = True
+except ImportError:
+    TORCH_AVAILABLE = False
 
 
 class GraphModelService:
@@ -37,7 +41,11 @@ class GraphModelService:
             return None
 
         try:
-            model = torch.load(path, map_location=torch.device("cpu"))
+            if not TORCH_AVAILABLE:
+                print("⚠️ Torch modülü eksik: Graph model yüklenemedi.")
+                return None
+
+            model = torch.load(path, map_location=torch.device("cpu"), weights_only=False)
             model.eval()
             GraphModelService._model = model
             print(f"✅ Graph model yüklendi: {path}")
@@ -58,6 +66,13 @@ class GraphModelService:
             }
 
         try:
+            if not TORCH_AVAILABLE:
+                return {
+                    "home_win": 0.3333,
+                    "draw": 0.3333,
+                    "away_win": 0.3333,
+                }
+
             vector = list(features.values())
             x = torch.tensor(vector, dtype=torch.float32)
 
