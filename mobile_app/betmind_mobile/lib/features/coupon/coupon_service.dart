@@ -1,7 +1,7 @@
 import '../../../core/api/api_service.dart';
 import '../../../core/config/api_config.dart';
-import '../coupon_model.dart';
-import '../../predictions/prediction_model.dart';
+import 'coupon_model.dart';
+import '../predictions/prediction_model.dart';
 
 class CouponService {
   static Future<List<dynamic>> getCoupons() async {

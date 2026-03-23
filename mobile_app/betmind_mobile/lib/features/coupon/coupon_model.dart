@@ -23,7 +23,7 @@ class CouponItem {
   double get odds => odd;
 
   String get uniqueKey {
-    return "${fixtureId}_${homeTeam}_$awayTeam_${market}_$selection";
+    return "${fixtureId}_${homeTeam}_${awayTeam}${market}_$selection";
   }
 
   Map<String, dynamic> toJson() {

@@ -49,6 +49,8 @@ class PremiumGuard {
 
     if (premium) return true;
 
+    if (!context.mounted) return false;
+
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => const PaywallPage(),
