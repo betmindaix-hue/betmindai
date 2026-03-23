@@ -52,7 +52,7 @@ class _AuthPageState extends State<AuthPage> {
     });
 
     try {
-      print("AUTH SUBMIT: ${isLoginMode ? "login" : "register"} $email");
+      debugPrint("AUTH SUBMIT: ${isLoginMode ? "login" : "register"} $email");
 
       if (isLoginMode) {
         await AuthService.login(
@@ -93,7 +93,7 @@ class _AuthPageState extends State<AuthPage> {
     } catch (e) {
       if (!mounted) return;
 
-      print("AUTH ERROR: $e");
+      debugPrint("AUTH ERROR: $e");
 
       String message = e.toString().replaceFirst("Exception: ", "").trim();
 
@@ -113,11 +113,11 @@ class _AuthPageState extends State<AuthPage> {
         errorMessage = message;
       });
     } finally {
-      if (!mounted) return;
-
-      setState(() {
-        isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
     }
   }
 
