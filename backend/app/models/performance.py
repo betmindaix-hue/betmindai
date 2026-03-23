@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, Float, DateTime
 from datetime import datetime
 
-from app.db.session import Base
+from app.db.base import Base
 
 
 class Performance(Base):

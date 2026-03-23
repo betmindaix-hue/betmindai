@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'coupon_model.dart';
-import 'data/coupon_service.dart';
+import 'coupon_service.dart';
 
 class SavedCouponModel {
   final int id;

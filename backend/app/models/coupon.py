@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, Float, String, ForeignKey, DateTime, JSON
 from sqlalchemy.orm import relationship
 
-from app.db.session import Base
+from app.db.base import Base
 
 
 class Coupon(Base):

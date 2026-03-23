@@ -69,44 +69,56 @@ def generate_dummy_data(num_samples: int = 1000):
     return X, y
 
 
-# 🔥 TRAIN FUNCTION
-def train():
-    print("🚀 Graph model training başlıyor...")
+class ModelTrainer:
+    @staticmethod
+    def train(dataset=None):
+        print("🚀 Graph model training başlıyor...")
 
-    X, y = generate_dummy_data(2000)
+        if dataset is None or len(dataset) == 0:
+            X, y = generate_dummy_data(2000)
+        else:
+            X = [d['features'] for d in dataset]
+            y = [d['label'] for d in dataset]
 
-    X_tensor = torch.tensor(X, dtype=torch.float32)
-    y_tensor = torch.tensor(y, dtype=torch.long)
+        X_tensor = torch.tensor(X, dtype=torch.float32)
+        y_tensor = torch.tensor(y, dtype=torch.long)
 
-    input_dim = len(X[0])
+        input_dim = len(X[0])
 
-    model = GraphMatchModel(input_dim)
+        model = GraphMatchModel(input_dim)
 
-    criterion = nn.CrossEntropyLoss()
-    optimizer = optim.Adam(model.parameters(), lr=0.001)
+        criterion = nn.CrossEntropyLoss()
+        optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-    epochs = 20
+        epochs = 20
 
-    for epoch in range(epochs):
-        model.train()
+        for epoch in range(epochs):
+            model.train()
 
-        optimizer.zero_grad()
+            optimizer.zero_grad()
 
-        outputs = model(X_tensor)
-        loss = criterion(outputs, y_tensor)
+            outputs = model(X_tensor)
+            loss = criterion(outputs, y_tensor)
 
-        loss.backward()
-        optimizer.step()
+            loss.backward()
+            optimizer.step()
 
-        print(f"Epoch {epoch+1}/{epochs} - Loss: {loss.item():.4f}")
+            if (epoch + 1) % 5 == 0:
+                print(f"Epoch {epoch+1}/{epochs} - Loss: {loss.item():.4f}")
 
-    # 🔥 SAVE MODEL
-    save_path = get_save_path()
+        return model
 
-    torch.save(model, save_path)
+    @staticmethod
+    def save_model(model, filename: str = "graph_model.pt"):
+        # We ignore filename for now and use the existing get_save_path
+        # to preserve original intent
+        save_path = get_save_path()
 
-    print(f"✅ Graph model kaydedildi: {save_path}")
+        torch.save(model, save_path)
+
+        print(f"✅ Graph model kaydedildi: {save_path}")
 
 
 if __name__ == "__main__":
-    train()
+    model = ModelTrainer.train()
+    ModelTrainer.save_model(model)

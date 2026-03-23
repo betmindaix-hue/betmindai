@@ -6,7 +6,7 @@ import '../../core/services/premium_guard.dart';
 import '../../shared/widgets/premium_lock_widget.dart';
 import '../coupon/coupon_model.dart';
 import '../coupon/coupon_page.dart';
-import '../coupon/data/coupon_service.dart';
+import '../coupon/coupon_service.dart';
 
 class PredictionsPage extends StatefulWidget {
   const PredictionsPage({super.key});
@@ -108,28 +108,7 @@ class _PredictionsPageState extends State<PredictionsPage> {
     }
 
     final CouponModel coupon = CouponService.buildCoupon(
-      predictions.map((e) => {
-            "fixture_id": e.fixtureId,
-            "home_team": e.homeTeam,
-            "away_team": e.awayTeam,
-            "prediction": {
-              "prediction_text": e.prediction.predictionText,
-              "confidence_score": e.prediction.confidenceScore,
-              "risk_level": e.prediction.riskLevel,
-            },
-            "bet_recommendations": e.recommendations
-                .map(
-                  (r) => {
-                    "market": r.market,
-                    "probability": r.probability,
-                    "odds": r.odds,
-                    "stake": r.stake,
-                    "edge": r.edge,
-                    "confidence": r.confidence,
-                  },
-                )
-                .toList(),
-          }).toList(),
+      predictions,
     );
 
     if (coupon.items.isEmpty) {
