@@ -1,0 +1,83 @@
+# ----------------------
+# PYTHON
+# ----------------------
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+backend/venv/
+
+# ----------------------
+# ENVIRONMENT FILES
+# ----------------------
+
+.env
+*.env
+
+# ----------------------
+# DATABASE
+# ----------------------
+
+*.db
+*.sqlite3
+
+# ----------------------
+# LOGS
+# ----------------------
+
+*.log
+
+# ----------------------
+# PYTHON CACHE
+# ----------------------
+
+.pytest_cache/
+.mypy_cache/
+
+# ----------------------
+# BUILD FILES
+# ----------------------
+
+build/
+dist/
+
+# ----------------------
+# FLUTTER / DART
+# ----------------------
+
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+ios/Pods/
+android/.gradle/
+
+# ----------------------
+# IDE
+# ----------------------
+
+.vscode/
+.idea/
+
+# ----------------------
+# DATA ARTIFACTS
+# ----------------------
+
+*.csv
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# ----------------------
+# OS FILES
+# ----------------------
+
+.DS_Store
+Thumbs.db
