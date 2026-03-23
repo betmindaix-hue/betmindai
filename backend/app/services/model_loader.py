@@ -1,6 +1,6 @@
 import joblib
 import os
-
+from app.core.logger import logger
 
 class ModelLoader:
     _model = None
@@ -12,11 +12,15 @@ class ModelLoader:
             path = "ai_models/saved_models/elite_model.pkl"
 
             if not os.path.exists(path):
-                print("⚠️ Model bulunamadı:", path)
+                logger.warning(f"Model bulunamadı: {path}")
                 return None
 
-            ModelLoader._model = joblib.load(path)
-            print(f"✅ Model yüklendi: {path}")
+            try:
+                ModelLoader._model = joblib.load(path)
+                logger.info(f"Model yüklendi: {path}")
+            except Exception as e:
+                logger.error(f"Model yüklenirken hata oluştu ({path}): {e}")
+                return None
 
         return ModelLoader._model
 
