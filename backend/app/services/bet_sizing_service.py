@@ -1,3 +1,6 @@
+from app.core.logger import logger
+
+
 class BetSizingService:
     """
     Kelly Criterion tabanlı stake hesaplama
@@ -13,7 +16,10 @@ class BetSizingService:
             kelly = (b * p - q) / b
 
             return max(kelly, 0.0)
-        except:
+        except ZeroDivisionError:
+            return 0.0
+        except Exception as e:
+            logger.error(f"Unexpected error in calculate_kelly: {e}")
             return 0.0
 
     @staticmethod

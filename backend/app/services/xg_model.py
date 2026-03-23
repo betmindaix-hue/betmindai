@@ -1,5 +1,6 @@
 import math
 from typing import Dict, List
+from app.core.logger import logger
 
 
 class ExpectedGoalsModel:
@@ -28,8 +29,14 @@ class ExpectedGoalsModel:
         c = goal_width
 
         try:
-            angle = math.acos((a*a + b*b - c*c) / (2*a*b))
-        except:
+            # Clamping the input to acos to handle floating point precision issues
+            # that might cause the value to be slightly outside [-1, 1].
+            cos_value = (a * a + b * b - c * c) / (2 * a * b)
+            angle = math.acos(max(-1.0, min(1.0, cos_value)))
+        except (ZeroDivisionError, ValueError):
+            angle = 0
+        except Exception as e:
+            logger.error(f"Unexpected error in shot_angle: {e}")
             angle = 0
 
         return angle
