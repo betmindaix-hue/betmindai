@@ -1,6 +1,8 @@
 fastapi
 uvicorn
 pydantic
+pydantic-settings
+email-validator
 sqlalchemy
 passlib[bcrypt]
 python-jose
@@ -10,3 +12,4 @@ numpy
 pandas
 scikit-learn
 python-dotenv
+torch

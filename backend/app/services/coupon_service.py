@@ -192,10 +192,28 @@ class CouponService:
 
     @staticmethod
     def serialize_coupon(coupon: Coupon) -> Dict[str, Any]:
+        items = coupon.items or []
+        normalized_items = []
+
+        for item in items:
+            if isinstance(item, dict):
+                normalized_items.append({
+                    "fixture_id": item.get("fixture_id"),
+                    "home_team": item.get("home_team", ""),
+                    "away_team": item.get("away_team", ""),
+                    "prediction": item.get("prediction", ""),
+                    "market": item.get("market", ""),
+                    "selection": item.get("selection", ""),
+                    "odd": CouponService._to_float(item.get("odd") or item.get("odds")),
+                    "confidence_score": CouponService._to_float(
+                        item.get("confidence_score") or item.get("confidence")
+                    ),
+                })
+
         return {
             "id": coupon.id,
             "name": coupon.name,
-            "items": coupon.items or [],
+            "items": normalized_items,
             "total_odds": round(CouponService._to_float(coupon.total_odds), 2),
             "average_confidence": round(
                 CouponService._to_float(coupon.average_confidence),

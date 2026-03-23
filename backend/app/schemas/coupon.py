@@ -5,11 +5,14 @@ from pydantic import BaseModel, Field
 
 
 class CouponItem(BaseModel):
+    fixture_id: Optional[int] = None
     home_team: str
     away_team: str
     prediction: str
-    odds: float
-    confidence: Optional[float] = None
+    market: Optional[str] = None
+    selection: Optional[str] = None
+    odd: float
+    confidence_score: Optional[float] = None
     extra: dict[str, Any] = {}
 
 

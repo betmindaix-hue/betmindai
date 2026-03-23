@@ -108,14 +108,15 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   }
 
   Future<void> _checkAndShowPaywall() async {
+    if (_checkedPaywall) return;
+    _checkedPaywall = true;
+
     final isPremium = await SubscriptionService.isPremium();
 
     if (!mounted) return;
 
-    if (!isPremium && !_checkedPaywall) {
-      _checkedPaywall = true;
-
-      Future.delayed(const Duration(milliseconds: 500), () async {
+    if (!isPremium) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
 
         await Navigator.push(

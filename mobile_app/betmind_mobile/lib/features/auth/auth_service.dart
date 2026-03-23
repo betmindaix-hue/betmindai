@@ -39,17 +39,17 @@ class AuthService {
       isAdmin: false,
     );
 
-    _currentUser = fallbackUser;
-
     try {
       final realUser = await getCurrentUser();
       if (realUser != null) {
         _currentUser = realUser;
         return realUser;
       }
-    } catch (_) {}
-
-    return fallbackUser;
+      throw Exception("Kullanıcı bilgileri alınamadı");
+    } catch (e) {
+      await ApiService.clearToken();
+      rethrow;
+    }
   }
 
   static Future<bool> register({

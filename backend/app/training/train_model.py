@@ -70,42 +70,58 @@ def generate_dummy_data(num_samples: int = 1000):
 
 
 # 🔥 TRAIN FUNCTION
+class ModelTrainer:
+    @staticmethod
+    def train(dataset=None):
+        print("🚀 Graph model training başlıyor...")
+
+        if dataset:
+            # Assuming dataset is (X, y)
+            X, y = dataset
+        else:
+            X, y = generate_dummy_data(2000)
+
+        X_tensor = torch.tensor(X, dtype=torch.float32)
+        y_tensor = torch.tensor(y, dtype=torch.long)
+
+        input_dim = len(X[0])
+
+        model = GraphMatchModel(input_dim)
+
+        criterion = nn.CrossEntropyLoss()
+        optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+        epochs = 20
+
+        for epoch in range(epochs):
+            model.train()
+
+            optimizer.zero_grad()
+
+            outputs = model(X_tensor)
+            loss = criterion(outputs, y_tensor)
+
+            loss.backward()
+            optimizer.step()
+
+            print(f"Epoch {epoch+1}/{epochs} - Loss: {loss.item():.4f}")
+
+        return model
+
+    @staticmethod
+    def save_model(model, filename="graph_model.pt"):
+        save_path = get_save_path()
+        # If filename is different, handle it? RetrainingPipeline uses "model.pkl"
+        # but the loader expects "graph_model.pt" in ai_models/saved_models/
+
+        torch.save(model, save_path)
+        print(f"✅ Graph model kaydedildi: {save_path}")
+
+
 def train():
-    print("🚀 Graph model training başlıyor...")
-
-    X, y = generate_dummy_data(2000)
-
-    X_tensor = torch.tensor(X, dtype=torch.float32)
-    y_tensor = torch.tensor(y, dtype=torch.long)
-
-    input_dim = len(X[0])
-
-    model = GraphMatchModel(input_dim)
-
-    criterion = nn.CrossEntropyLoss()
-    optimizer = optim.Adam(model.parameters(), lr=0.001)
-
-    epochs = 20
-
-    for epoch in range(epochs):
-        model.train()
-
-        optimizer.zero_grad()
-
-        outputs = model(X_tensor)
-        loss = criterion(outputs, y_tensor)
-
-        loss.backward()
-        optimizer.step()
-
-        print(f"Epoch {epoch+1}/{epochs} - Loss: {loss.item():.4f}")
-
-    # 🔥 SAVE MODEL
-    save_path = get_save_path()
-
-    torch.save(model, save_path)
-
-    print(f"✅ Graph model kaydedildi: {save_path}")
+    trainer = ModelTrainer()
+    model = trainer.train()
+    trainer.save_model(model)
 
 
 if __name__ == "__main__":

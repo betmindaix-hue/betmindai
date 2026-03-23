@@ -1,9 +1,6 @@
 import os
 from typing import Dict
 
-import torch
-
-
 class GraphModelService:
     _model = None
 
@@ -29,6 +26,12 @@ class GraphModelService:
     def load_model():
         if GraphModelService._model is not None:
             return GraphModelService._model
+
+        try:
+            import torch
+        except ImportError:
+            print("⚠️ Torch not installed, skipping Graph model.")
+            return None
 
         path = GraphModelService._model_path()
 
@@ -58,6 +61,7 @@ class GraphModelService:
             }
 
         try:
+            import torch
             vector = list(features.values())
             x = torch.tensor(vector, dtype=torch.float32)
 

@@ -16,11 +16,8 @@ client = httpx.AsyncClient(timeout=30)
 
 class ApiFootballService:
     def __init__(self):
-        if not settings.API_FOOTBALL_KEY:
-            raise RuntimeError("API_FOOTBALL_KEY is not configured")
-
         self.headers = {
-            "x-apisports-key": settings.API_FOOTBALL_KEY
+            "x-apisports-key": settings.API_FOOTBALL_KEY or "dummy-key"
         }
 
     async def _get(self, endpoint: str, params: Dict[str, Any] = None):
