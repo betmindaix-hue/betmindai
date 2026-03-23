@@ -3,7 +3,7 @@ from datetime import datetime
 
 from app.training.historical_data_collector import HistoricalDataCollector
 from app.training.dataset_builder import DatasetBuilder
-from app.training.train_model import ModelTrainer
+from app.training.train_model import train
 
 
 class RetrainingPipeline:
