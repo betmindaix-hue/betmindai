@@ -52,20 +52,35 @@ class PredictionLogger:
 
         self._save(logs)
 
+    def update_results(
+        self,
+        results: Dict[int, str]
+    ):
+        """
+        Optimized method for updating multiple results at once.
+        Reads the log file, applies all updates, and saves it once.
+        """
+
+        logs = self._load()
+
+        for item in logs:
+            fixture_id = item.get("fixture_id")
+            if fixture_id in results:
+                item["actual_result"] = results[fixture_id]
+
+        self._save(logs)
+
     def update_result(
         self,
         fixture_id: int,
         result: str
     ):
+        """
+        Updates a single result.
+        Note: For performance, prefer `update_results` when updating multiple fixtures.
+        """
 
-        logs = self._load()
-
-        for item in logs:
-
-            if item.get("fixture_id") == fixture_id:
-                item["actual_result"] = result
-
-        self._save(logs)
+        self.update_results({fixture_id: result})
 
     def get_logs(self) -> List[Dict[str, Any]]:
 
